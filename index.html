@@ -892,7 +892,7 @@ function createArticleFilters(host, kinds, items, onCategory, onValue, onClear) 
 
 function renderDirectory(records){
   if(!Array.isArray(records))throw new Error('Invalid directory');
-  const kinds={fields:'Field',tags:'Topic',channels:'Slack channel',careerStage:'Career stage',institutions:'Institution',countries:'Country'};
+  const kinds={fields:'Field',tags:'Topic',channels:'Slack Channel',careerStage:'Career Stage',institutions:'Institution',countries:'Country'};
   const fold=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().trim();
   const collator=new Intl.Collator(undefined,{sensitivity:'base',numeric:true});
   const compare=(a,b)=>collator.compare(a,b);
@@ -1782,7 +1782,7 @@ loadPeople().then(renderDirectory).catch(unavailable);
   const body=make('dl','profile-body'),empty=make('p','profile-empty','No tags are available for this handle.');panel.append(heading,body,empty);
   let trigger=null;const dismiss=(restore=false)=>{if(panel.hidden)return;panel.hidden=true;window.dispatchEvent(new Event('openphysics:dismissprofile'));if(restore&&trigger?.isConnected)trigger.focus({preventScroll:true});};
   close.onclick=()=>dismiss(true);
-  const labels={fields:'Field',tags:'Topic',channels:'Slack channel',careerStage:'Career stage',institutions:'Institution',countries:'Country'};
+  const labels={fields:'Field',tags:'Topic',channels:'Slack Channel',careerStage:'Career Stage',institutions:'Institution',countries:'Country'};
   window.addEventListener('openphysics:person',event=>{
     const person=event.detail;trigger=person.trigger;title.textContent=person.handle;body.replaceChildren();
     for(const group of person.groups||[]){if(!group.values?.length||!labels[group.field])continue;
