@@ -117,6 +117,14 @@ openphysics-filters #query::placeholder{color:#b6adb8}
 #geoView .geo-top .geo-canvas{grid-column:1;grid-row:1}
 #geoView .geo-top .geo-places{grid-column:2;grid-row:1/-1;height:auto;min-height:0;align-self:stretch}
 #geoView .geo-results{grid-column:1;grid-row:2;min-width:0}
+@media(max-width:650px) and (max-height:700px){
+ #geoView .geo-results{overflow-y:auto;overscroll-behavior:contain}
+ #geoView .geo-results #geoDetails{flex:none;overflow:visible}
+ #geoView .geo-results .geo-side-header{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 6px;padding:4px 6px}
+ #geoCountryTitle{grid-row:1;grid-column:1/-1;font-size:13px;line-height:1.15}
+ #geoReset,#geoPeopleCount{grid-row:2;justify-self:start}
+ #picker .picker-popup{top:auto;bottom:max(8px,env(safe-area-inset-bottom))}
+}
 @media(max-width:650px){
  #geoChooser .geo-row{font-size:12px;line-height:1.35;gap:4px;padding:5px;min-height:34px}
 }
@@ -794,6 +802,7 @@ nav.field-filters a.field-chip.filter-clear-chip,nav.field-filters a.field-chip.
 }
 .article-list-top.listing-top{row-gap:16px}
 .filter-values.geographic-spacer{visibility:hidden;pointer-events:none}
+@media(max-width:650px) and (max-height:700px){.filter-values{max-height:48px}}
 @media(max-width:650px){.article-list-top.listing-top{padding-top:13px;row-gap:11px}}
 ::slotted(h1){align-self:end}
 ::slotted(#searchArea){align-self:start}
@@ -1261,7 +1270,7 @@ function renderDirectory(records){
       view.querySelector('.geo-content').classList.toggle('geo-roster',roster);
       details.classList.toggle('geo-handles',roster);
       const head=element('geoCountryTitle'),meta=element('geoPeopleCount'),back=element('geoReset');
-      back.hidden=s.kind==='home';back.textContent=['country','org','fallback','noCountry','noOrg','unlocated'].includes(s.kind)?'Clear selection':'← Back';meta.hidden=false;details.replaceChildren();details.scrollTop=0;
+      back.hidden=s.kind==='home';back.textContent=['country','org','fallback','noCountry','noOrg','unlocated'].includes(s.kind)?'Clear selection':'← Back';meta.hidden=false;details.replaceChildren();details.scrollTop=0;details.parentElement.scrollTop=0;
       const countryLayer=layer==='countries';element('geoLegend').textContent=countryLayer?'Members’ listed countries':'Listed institution localities';
       drawChooser(countryLayer);
       if(s.kind==='home'){
