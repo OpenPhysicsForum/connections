@@ -85,7 +85,21 @@ openphysics-filters #query::placeholder{color:#b6adb8}
 #openTags{font:12px/1.4 'Rubik',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#c3bac8;background:transparent;border:0;padding:0 1px;min-height:20px;white-space:nowrap;cursor:pointer}
 #openTags:hover,#openTags[aria-expanded=true]{color:#d6b4ec}
 #picker .picker-popup{left:auto;right:0;z-index:20}
-@media(max-width:650px){#openTags{font-size:13px;min-height:38px}#picker .picker-popup{position:fixed;left:12px;right:12px;width:auto}openphysics-filters h1{font-size:27px}}
+@media(max-width:650px){
+ #picker .picker-popup{position:fixed;inset:auto 12px max(8px,env(safe-area-inset-bottom));width:auto;max-height:48dvh}
+ openphysics-filters h1{font-size:27px}
+}
+@media(max-width:900px){
+ #controls #picker{align-self:center;margin:0}
+ #openTags{font-size:13px;min-height:38px}
+ #tagList .tag-value{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
+ .mapbar{flex-wrap:wrap}
+ #count{min-width:0;overflow-wrap:anywhere}
+ .mapbar .tools{flex:none;margin-inline-start:auto;white-space:nowrap}
+}
+@media(min-width:651px) and (max-width:900px) and (max-height:600px){
+ #picker .picker-popup{position:fixed;inset:auto 20px 8px auto}
+}
 </style>
 <style id="search-vertical-spacing">
 #controls openphysics-filters #searchArea{margin-block:4px 14px}
@@ -123,7 +137,6 @@ openphysics-filters #query::placeholder{color:#b6adb8}
  #geoView .geo-results .geo-side-header{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 6px;padding:4px 6px}
  #geoCountryTitle{grid-row:1;grid-column:1/-1;font-size:13px;line-height:1.15}
  #geoReset,#geoPeopleCount{grid-row:2;justify-self:start}
- #picker .picker-popup{top:auto;bottom:max(8px,env(safe-area-inset-bottom))}
 }
 @media(max-width:650px){
  #geoChooser .geo-row{font-size:12px;line-height:1.35;gap:4px;padding:5px;min-height:34px}
@@ -766,9 +779,13 @@ nav.field-filters a.field-chip.filter-clear-chip,nav.field-filters a.field-chip.
 .filter-tabs label{position:relative;padding:6px 0 8px}
 .filter-tabs input:checked+label{color:var(--accent);text-shadow:none}
 .filter-tabs input:checked+label::before{content:"";position:absolute;z-index:2;bottom:-1px;left:0;right:0;height:3px;background:var(--accent);pointer-events:none}
-@media(max-width:650px){
+/* Reserve room for the single filter row as the desktop search column grows. */
+@media(min-width:1000px) and (max-width:1129px){
+ .article-list-top.listing-top{grid-template-columns:minmax(0,min(430px,calc(100% - 565px))) minmax(0,1fr)}
+}
+@media(max-width:900px){
  .listing-top .article-filters .filter-row{
-   grid-template-columns:repeat(4,max-content);justify-content:space-between;
+   width:100%;grid-template-columns:repeat(4,max-content);justify-content:space-between;
    gap:0 clamp(3px,1vw,8px);align-items:center;
  }
  .listing-top .filter-row .category-line,.listing-top .filter-row .filter-tabs{display:contents}
@@ -778,6 +795,15 @@ nav.field-filters a.field-chip.filter-clear-chip,nav.field-filters a.field-chip.
  .filter-row .filter-clear-chip{grid-column:1;grid-row:1;justify-self:start}
  ::slotted(#picker){grid-column:4;grid-row:2;justify-self:start;align-self:center}
  .filter-tabs input:checked+label::before{bottom:0}
+ .filter-panel .field-chip,.chosen-fields .field-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:651px) and (max-width:900px){
+ .article-list-top.listing-top{grid-template-columns:minmax(0,min(300px,45%)) minmax(0,1fr)}
+ .listing-top .article-filters .filter-row{max-width:400px;column-gap:3px}
+}
+@media(max-width:319px){
+ .listing-top .article-filters .filter-row{grid-template-columns:repeat(2,max-content);justify-content:space-around}
+ .filter-tabs label[for],.filter-row .filter-clear-chip,::slotted(#picker){grid-area:auto}
 }
 
 
